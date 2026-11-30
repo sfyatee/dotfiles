@@ -1,13 +1,16 @@
 #!/bin/sh
 set -eu
 
-die() {
-	printf 'inst: %s\n' "$*" >&2
-	exit 1
-}
-
 v="$HOME/v"
-disk="$v/9front.amd64.qcow2"
+arch=amd64
+qemu=qemu-system-x86_64
+
+if [ "$(uname -s)" = Darwin ]; then
+	arch=arm64
+	qemu=qemu-system-aarch64
+fi
+
+disk="$v/9front.$arch.qcow2"
 if [ -e "$disk" ]; then
 	printf 'Already exists: %s\n' "$disk" >&2
 	exit 0
@@ -15,10 +18,27 @@ fi
 
 mkdir -p "$v"
 
+if [ "$arch" = arm64 ]; then
+	uboot="$HOME/bin/darwin/arm64/u-boot.bin"
+
+	if [ ! -f "$uboot" ]; then
+		repo="https://deb.debian.org/debian/pool/main/u/u-boot/u-boot-qemu_2025.01-3+deb13u1_all.deb"
+		tmp=$(mktemp -d)
+		trap 'rm -rf "$tmp"' 0
+		(cd "$tmp" &&
+			curl -fsSL "$repo" -o u-boot.deb &&
+			ar x u-boot.deb &&
+			tar xJf data.tar.xz)
+		mkdir -p "$(dirname "$uboot")"
+		mv "$tmp/usr/lib/u-boot/qemu_arm64/u-boot.bin" "$uboot"
+		rm -rf "$tmp"
+	fi
+fi
+
+qemu=${QEMU:-$qemu}
 src=${src:-https://build.9front.org/9front}
-qemu=${QEMU:-qemu-system-x86_64}
 latest=$(curl -fsSL "${src%/}/latest")
-image="$v/9front-$latest.amd64.qcow2"
+image="$v/9front-$latest.$arch.qcow2"
 archive="$image.gz"
 
 cleanup() {
@@ -29,8 +49,8 @@ trap 'exit 1' HUP INT TERM
 
 if [ ! -f "$image" ]; then
 	if [ ! -f "$archive" ]; then
-		url="${src%/}/9front-$latest.amd64.qcow2.gz"
-		curl -fL "$url" -o "$archive.tmp.$$" || die "download failed"
+		url="${src%/}/9front-$latest.$arch.qcow2.gz"
+		curl -fsSL "$url" -o "$archive.tmp.$$"
 		mv "$archive.tmp.$$" "$archive"
 	fi
 
@@ -40,7 +60,30 @@ if [ ! -f "$image" ]; then
 fi
 
 qemu-img create -f qcow2 "$disk.tmp.$$" 50G >/dev/null
-qcow2="$image" disk="$disk.tmp.$$" QEMU=$qemu expect "$(dirname "$0")/inst.exp"
+
+set -- -m 4G -smp 4 -nographic -nic none
+virtio=virtio-blk-pci
+accel=
+
+if [ "$arch" = arm64 ]; then
+	set -- "$@" -M virt -bios "$uboot"
+	virtio=virtio-blk-pci-non-transitional
+	accel=hvf
+elif [ -w /dev/kvm ]; then
+	accel=kvm
+fi
+
+if [ -n "$accel" ]; then
+	set -- "$@" -accel "$accel"
+fi
+
+set -- "$@" \
+	-drive "if=none,id=disk1,file=$image,format=qcow2" \
+	-device "$virtio,drive=disk1" \
+	-drive "if=none,id=disk2,file=$disk.tmp.$$,format=qcow2" \
+	-device "$virtio,drive=disk2"
+
+ARCH="$arch" QEMU="$qemu" expect "$(dirname "$0")/inst.exp" "$@"
 
 mv "$disk.tmp.$$" "$disk"
 printf 'Created %s\n' "$disk"
