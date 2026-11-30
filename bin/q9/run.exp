@@ -1,6 +1,9 @@
 #!/usr/bin/env expect -f
 set timeout -1
 
+# regex from /rc/bin/""
+set PROMPT {[^ \t]*(%|;)+[ \t]+}
+
 set qemu [list $env(QEMU) -m $env(MEM) -smp $env(SMP) -nographic]
 if {$env(KVM)} {
 	lappend qemu -accel kvm -cpu host
@@ -22,7 +25,7 @@ expect "bootargs is"
 send "\n"
 expect "user"
 send "\n"
-expect "%"
+expect -re $PROMPT
 
 foreach command {
 	{echo 'key proto=dp9ik dom=9front user=glenda !password=password' >/mnt/factotum/ctl}
@@ -31,7 +34,7 @@ foreach command {
 	{ip/ipconfig ether /net/ether0 ra6 recvra 1}
 } {
 	send "$command\n"
-	expect "%"
+	expect -re $PROMPT
 }
 
 send "aux/listen1 -t 'tcp!*!17019' /rc/bin/service/tcp17019 &\n"
