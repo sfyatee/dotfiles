@@ -78,10 +78,8 @@ if [ -n "$accel" ]; then
 fi
 
 set -- "$@" \
-	-drive "if=none,id=disk1,file=$image,format=qcow2" \
-	-device "$virtio,drive=disk1" \
-	-drive "if=none,id=disk2,file=$disk.tmp.$$,format=qcow2" \
-	-device "$virtio,drive=disk2"
+	-drive "if=none,id=disk1,file=$image,format=qcow2" -device "$virtio,drive=disk1" \
+	-drive "if=none,id=disk2,file=$disk.tmp.$$,format=qcow2" -device "$virtio,drive=disk2"
 
 ARCH="$arch" QEMU="$qemu" expect "$(dirname "$0")/inst.exp" "$@"
 
