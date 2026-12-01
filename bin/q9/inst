@@ -25,10 +25,7 @@ if [ "$arch" = arm64 ]; then
 		repo="https://deb.debian.org/debian/pool/main/u/u-boot/u-boot-qemu_2025.01-3+deb13u1_all.deb"
 		tmp=$(mktemp -d)
 		trap 'rm -rf "$tmp"' 0
-		(cd "$tmp" &&
-			curl -fsSL "$repo" -o u-boot.deb &&
-			ar x u-boot.deb &&
-			tar xJf data.tar.xz)
+		(cd "$tmp" && curl -fsSL "$repo" -o u-boot.deb && ar x u-boot.deb && tar xJf data.tar.xz)
 		mkdir -p "$(dirname "$uboot")"
 		mv "$tmp/usr/lib/u-boot/qemu_arm64/u-boot.bin" "$uboot"
 		rm -rf "$tmp"
