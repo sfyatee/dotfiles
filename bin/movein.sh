@@ -34,6 +34,7 @@ esac
 $pigeon pkgin -y install \
 	foot \
 	gh \
+	gopls \
 	hare \
 	jj \
 	jq \
