@@ -1,4 +1,7 @@
 #!/bin/sh
+ 
+set -eu
+
 OS=$(uname -s)
 
 case "$OS" in
