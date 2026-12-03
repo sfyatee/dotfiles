@@ -32,6 +32,7 @@ NetBSD)
 esac
 
 $pigeon pkgin -y install \
+	doas \
 	foot \
 	gh \
 	gopls \
