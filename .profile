@@ -8,15 +8,10 @@ ARCH=`uname -m | sed 's/x86_64/amd64/'`
 PATH=/usr/local/bin:/usr/local/sbin:/bin:/usr/bin:/sbin:/usr/sbin:/usr/X11R6/bin
 BIN=$HOME/bin:$HOME/bin/$OS:$HOME/bin/$OS/$ARCH
 
+# Unix 20xx
 XDG_CACHE_HOME="$HOME/.cache"
 XDG_CONFIG_HOME="$HOME/.config"
 XDG_DATA_HOME="$HOME/.local/share"
-
-# offenders
-CARGO_HOME=$XDG_DATA_HOME/cargo
-CUDA_CACHE_PATH=$XDG_CACHE_HOME/nv
-RUFF_CACHE_DIR=$XDG_CACHE_HOME/ruff
-RUSTUP_HOME=$XDG_DATA_HOME/rustup
 
 append=/usr/games:/usr/games/bin
 prepend=$BIN:$HOME/.local/bin:$HOME/go/bin:$CARGO_HOME/bin
