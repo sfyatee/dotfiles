@@ -1,7 +1,7 @@
 # Look on my works, ye Mighty, and despair!
 os=`{uname -s | tr '[:upper:]' '[:lower:]'}
 arch=`{uname -m | sed 's/x86_64/amd64/'}
-path=(/usr/local/bin /usr/local/sbin /bin /usr/bin /sbin /usr/sbin /usr/X11R6/bin)
+path=(/usr/local/^(bin sbin) /bin /usr/bin /sbin /usr/sbin /usr/X11R7/bin)
 BIN=($home/bin $home/bin/$os $home/bin/$os/$arch)
 
 # Unix 20XX
@@ -9,7 +9,7 @@ XDG_CACHE_HOME=$home/.cache
 XDG_CONFIG_HOME=$home/.config
 XDG_DATA_HOME=$home/.local/share
 
-append=(/usr/games /usr/games/bin)
+append=(/usr/pkg/^(bin sbin) /usr/games)
 prepend=($BIN $home/.local/bin $home/go/bin)
 path=($prepend $path $append)
 
@@ -54,6 +54,9 @@ PWD=`{pwd}
 lwd=$PWD
 prompt=(': '^$sys^'; ')
 
+if(~ $os darwin)
+	path=($path /opt/pkg/^(bin sbin))
+
 # Report current working directory at each prompt.
 fn osc7{
 	enc=`{printf '%s' $"PWD | sed 's/%/%25/g; s/ /%20/g'}
@@ -94,7 +97,7 @@ fn cd{
 			lwd=$odir
 		hook
 	}
-}
+}; hook
 
 fn cp{builtin cp -i $*}
 fn ll{builtin ls -AFl $*}
@@ -117,9 +120,6 @@ if not{
 	fn view{/usr/bin/view $*}
 	EDITOR=/usr/bin/vi
 }
-
-# XXX: WIP
-hook
 
 cdpath=(.)
 
