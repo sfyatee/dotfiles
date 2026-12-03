@@ -67,8 +67,6 @@ darwin)
 linux)
 	NPROC=`nproc`
 	;;
-openbsd)
-	CDPATH=$CDPATH:/usr/ports:/usr/ports/mystuff
 esac
 
 if [ "$OS" != "linux" ]; then
