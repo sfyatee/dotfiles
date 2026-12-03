@@ -38,13 +38,13 @@ $pigeon pkgin -y install \
 	hare \
 	jj \
 	jq \
-	lilypond \
 	mblaze \
 	mergiraf \
 	mpv \
 	mumble \
 	muon \
 	qemu \
+	sbcl \
 	seatd \
 	ripgrep \
 	tailscale \
