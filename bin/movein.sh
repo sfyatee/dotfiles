@@ -41,6 +41,7 @@ $pigeon pkgin -y install \
 	lilypond \
 	mblaze \
 	mergiraf \
+	mpv \
 	mumble \
 	muon \
 	qemu \
@@ -48,4 +49,5 @@ $pigeon pkgin -y install \
 	ripgrep \
 	tailscale \
 	uw-ttyp0 \
-	xe
+	xe \
+	yt-dlp
