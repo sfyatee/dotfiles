@@ -4,32 +4,28 @@ set -eu
 
 OS=$(uname -s)
 
-case "$OS" in
-Darwin)
-	if [ ! -x /opt/pkg/bin/pkgin ]; then
-		tarball=bootstrap-macos15.5-trunk-arm64-20261015.tar.gz
-		sha1=32ac98b3f2002bccdc0c95e1ac2bca6c177cfe55
-		tmp=$(mktemp -d)
-		trap 'rm -rf "$tmp"' 0
+# silly
+pigeon=
 
-		(
-			cd "$tmp"
-			curl -fsSLO "https://pkgsrc.smartos.org/packages/Darwin/bootstrap/$tarball"
-			echo "${sha1}  ${tarball}" | shasum -c-
-		)
+if [ "$OS" = Darwin ] && [ ! -x /opt/pkg/bin/pkgin ]; then
+	tarball=bootstrap-macos15.5-trunk-arm64-20261015.tar.gz
+	sha1=32ac98b3f2002bccdc0c95e1ac2bca6c177cfe55
+	tmp=$(mktemp -d)
+	trap 'rm -rf "$tmp"' 0
 
-		sudo tar -zxpf "$tmp/$tarball" -C /
-	fi
+	(
+		cd "$tmp"
+		curl -fsSLO "https://pkgsrc.smartos.org/packages/Darwin/bootstrap/$tarball"
+		echo "${sha1}  ${tarball}" | shasum -c-
+	)
 
-	PATH="/opt/pkg/bin:/opt/pkg/sbin:$PATH"
-	export PATH
-	# silly
+	sudo tar -zxpf "$tmp/$tarball" -C /
+fi
+
+if [ "$OS" = Darwin ]; then
 	pigeon=sudo
-	;;
-
-NetBSD)
-	;;
-esac
+	PATH="/opt/pkg/bin:/opt/pkg/sbin:$PATH"; export PATH
+fi
 
 $pigeon pkgin -y install \
 	doas \
@@ -44,10 +40,11 @@ $pigeon pkgin -y install \
 	mpv \
 	mumble \
 	muon \
+	obs-studio \
 	qemu \
+	ripgrep \
 	sbcl \
 	seatd \
-	ripgrep \
 	tailscale \
 	uw-ttyp0 \
 	xe \
