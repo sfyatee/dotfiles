@@ -47,27 +47,10 @@ alias cd=osc7
 case "$OS" in
 linux)
 	alias ls='ls -AFv'
-	alias pclean="makepkg -C"
 	alias pstree="ps -e f -ww -o pid,args"
 	;;
-openbsd)
-	# check shared libs version
-	cshlib() {
-		local cnt=0
-		local f
-
-		for f in $(make show=SHARED_LIBS); do
-			[ "$((cnt++ % 2))" -eq 1 ] && continue
-			echo '===>' $f
-			/usr/src/lib/check_sym /usr/local/lib/lib$f.so* \
-				$(make show=WRKINST)/usr/local/lib/lib$f.so*
-		done
-	}
-	alias mpldc="make port-lib-depends-check"
-	alias mup="make update-patches"
-	alias mupl="make update-plist"
-	alias pclean='make clean="package plist"'
-	alias pstree="ps -Aww -f -o pid,command"
+netbsd)
+	alias pstree='ps -Adww -o pid,ppid,command'
 esac
 
 if command -v hx >/dev/null 2>&1; then

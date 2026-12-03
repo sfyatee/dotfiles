@@ -152,29 +152,9 @@ switch($os){
 case linux
 	NPROC=`{nproc}
 	fn ls{builtin ls -AFv $*}
-	fn pclean{makepkg -C $*}
 	fn pstree{ps -e f -ww -o pid,args $*}
-case openbsd
-	cdpath=($cdpath /usr/ports^('' /mystuff))
-	# check shared libs version
-	fn cshlib{
-		libs=`{make 'show=SHARED_LIBS'}
-
-		while(! ~ $#libs 0){
-			echo '===>' $libs(1)
-			/usr/src/lib/check_sym \
-				/usr/local/lib/lib$libs(1).so* \
-				`{make 'show=WRKINST'}/usr/local/lib/lib$libs(1).so*
-
-			shift libs
-			shift libs
-		}
-	}
-	fn mpldc{make port-lib-depends-check}
-	fn mup{make update-patches}
-	fn mupl{make update-plist $*}
-	fn pclean{make 'clean=package' plist}
-	fn pstree{ps -Aww -f -o pid,command $*}
+case netbsd
+	fn pstree{ps -Adww -o pid,ppid,command $*}
 }
 
 if(! ~ $os linux){
