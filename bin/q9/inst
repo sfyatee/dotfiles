@@ -3,9 +3,9 @@
 set -eu
 
 os="$(uname -s)"
-v="$HOME/v"
 arch=amd64
 qemu=qemu-system-x86_64
+v="$HOME/v"
 
 if [ "$os" = Darwin ]; then
 	arch=arm64
