@@ -15,7 +15,7 @@ Darwin)
 		(
 			cd "$tmp"
 			curl -fsSLO "https://pkgsrc.smartos.org/packages/Darwin/bootstrap/$tarball"
-			printf '%s  %s\n' "$sha1" "$tarball" | shasum -a 1 -c -
+			echo "${sha1}  ${tarball}" | shasum -c-
 		)
 
 		sudo tar -zxpf "$tmp/$tarball" -C /
@@ -23,13 +23,15 @@ Darwin)
 
 	PATH="/opt/pkg/bin:/opt/pkg/sbin:$PATH"
 	export PATH
+	# silly
+	pigeon=sudo
 	;;
 
 NetBSD)
 	;;
 esac
 
-pkgin -y install \
+$pigeon pkgin -y install \
 	foot \
 	gh \
 	hare \
