@@ -5,7 +5,7 @@ set +o vi
 # Look on my works, ye Mighty, and despair!
 OS=`uname -s | tr '[:upper:]' '[:lower:]'`
 ARCH=`uname -m | sed 's/x86_64/amd64/'`
-PATH=/usr/local/bin:/usr/local/sbin:/bin:/usr/bin:/sbin:/usr/sbin:/usr/X11R6/bin
+PATH=/usr/local/bin:/usr/local/sbin:/bin:/usr/bin:/sbin:/usr/sbin:/usr/X11R7/bin
 BIN=$HOME/bin:$HOME/bin/$OS:$HOME/bin/$OS/$ARCH
 
 # Unix 20xx
@@ -61,6 +61,9 @@ user=$LOGNAME
 CDPATH=.
 
 case "$OS" in
+darwin)
+	PATH=$PATH:/opt/pkg/bin:/opt/pkg/sbin
+	;;
 linux)
 	NPROC=`nproc`
 	;;
