@@ -25,6 +25,9 @@ fi
 if [ "$OS" = Darwin ]; then
 	pigeon=sudo
 	PATH="/opt/pkg/bin:/opt/pkg/sbin:$PATH"; export PATH
+	$pigeon pkgin -y install \
+		mandoc \
+		tmux
 fi
 
 $pigeon pkgin -y install \
