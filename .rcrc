@@ -10,7 +10,7 @@ XDG_CONFIG_HOME=$home/.config
 XDG_DATA_HOME=$home/.local/share
 
 append=(/usr/games /usr/games/bin)
-prepend=($BIN $home/.local/bin $home/go/bin $CARGO_HOME/bin)
+prepend=($BIN $home/.local/bin $home/go/bin)
 path=($prepend $path $append)
 
 if(test -r $home/.rcrc.local) . $home/.rcrc.local
@@ -50,26 +50,9 @@ sys=$h(1)
 PS1=$sys'=; '
 h=()
 
-fn :{}
-ps1='$ '
-tab='	'
-nl='
-'
-
 PWD=`{pwd}
 lwd=$PWD
-fn sfprompt{
-	switch($PWD){
-	case $home
-		dir='~'
-	case $home/*
-		dir='~'^`{echo -n $PWD | sed 's#^'$home'##'}
-	case *
-		dir=$PWD
-	}
-	prompt=($"sys^'['^':'^$dir^']'^$ps1)
-}
-
+prompt=(':; ')
 
 # Report current working directory at each prompt.
 fn osc7{
@@ -84,7 +67,6 @@ fn title{printf '\033]0;%s:%s$\007' $sys $dir}
 fn hook{
 	if(flag i){
 		osc7
-		sfprompt
 		title
 	}
 	status=''
@@ -110,7 +92,6 @@ fn cd{
 		PWD=`{pwd}
 		if(! ~ $odir $PWD)
 			lwd=$odir
-
 		hook
 	}
 }
@@ -137,7 +118,7 @@ if not{
 	EDITOR=/usr/bin/vi
 }
 
-#prompt=(':; ' $tab)
+# XXX: WIP
 hook
 
 cdpath=(.)
