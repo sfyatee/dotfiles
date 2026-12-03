@@ -2,11 +2,12 @@
  
 set -eu
 
+os="$(uname -s)"
 v="$HOME/v"
 arch=amd64
 qemu=qemu-system-x86_64
 
-if [ "$(uname -s)" = Darwin ]; then
+if [ "$os" = Darwin ]; then
 	arch=arm64
 	qemu=qemu-system-aarch64
 fi
@@ -67,6 +68,8 @@ if [ "$arch" = arm64 ]; then
 	set -- "$@" -M virt -bios "$uboot"
 	virtio=virtio-blk-pci-non-transitional
 	accel=hvf
+elif [ "$os" = NetBSD ]; then
+	accel=nvmm
 elif [ -w /dev/kvm ]; then
 	accel=kvm
 fi
