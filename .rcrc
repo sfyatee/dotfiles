@@ -52,7 +52,7 @@ h=()
 
 PWD=`{pwd}
 lwd=$PWD
-prompt=(':; ')
+prompt=(': '^$sys^'; ')
 
 # Report current working directory at each prompt.
 fn osc7{
