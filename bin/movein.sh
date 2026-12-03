@@ -30,6 +30,7 @@ NetBSD)
 esac
 
 pkgin -y install \
+	foot \
 	gh \
 	hare \
 	jj \
@@ -40,6 +41,7 @@ pkgin -y install \
 	mumble \
 	muon \
 	qemu \
+	seatd \
 	ripgrep \
 	tailscale \
 	uw-ttyp0 \
