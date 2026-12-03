@@ -14,7 +14,7 @@ XDG_CONFIG_HOME="$HOME/.config"
 XDG_DATA_HOME="$HOME/.local/share"
 
 append=/usr/games:/usr/games/bin
-prepend=$BIN:$HOME/.local/bin:$HOME/go/bin:$CARGO_HOME/bin
+prepend=$BIN:$HOME/.local/bin:$HOME/go/bin
 PATH=$prepend:$PATH:$append:.
 
 LESS=FRXi
