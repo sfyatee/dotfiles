@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ -d /opt/pkg/bin ]; then
+	exec /opt/pkg/bin/man "$@"
+else
+	exec /usr/bin/man "$@"
+fi
