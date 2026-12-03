@@ -50,5 +50,6 @@ $pigeon pkgin -y install \
 	seatd \
 	tailscale \
 	uw-ttyp0 \
+	vis-editor \
 	xe \
 	yt-dlp

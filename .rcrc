@@ -109,11 +109,11 @@ fn snarf{git --git-dir $home^'/lib/dotfiles' --work-tree $home $*}
 
 fn lc{builtin ls -1AF $* | mc}
 
-hx=`{which hx>[2]/dev/null}
-if(~ $#hx 1 && test -x $kak){
-	fn vi{$hx $*}
-	fn view{$hx $*}
-	EDITOR=$hx
+vis=`{which vis-editor>[2]/dev/null}
+if(~ $#vis 1 && test -x $kak){
+	fn vi{$vis $*}
+	fn view{$vis $*}
+	EDITOR=$vis
 }
 if not{
 	fn vi{/usr/bin/vi $*}

@@ -56,10 +56,10 @@ netbsd)
 	alias pstree='ps -Adww -o pid,ppid,command'
 esac
 
-if command -v hx >/dev/null 2>&1; then
-	alias vi="hx"
-	alias view="hx"
-	EDITOR=hx
+if command -v vis-editor >/dev/null 2>&1; then
+	alias vi="vis-editor"
+	alias view="vis-editor"
+	EDITOR=vis-editor
 else
 	EDITOR=/usr/bin/vi
 fi
