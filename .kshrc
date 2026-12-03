@@ -41,6 +41,9 @@ alias snarf='git --git-dir $HOME/lib/dotfiles --work-tree $HOME'
 
 lc() { ls -1AF "$@" | mc; }
 
+# Fancy shells don't cope well...
+q9() { "$HOME/bin/q9/$@"; }
+
 osc7 $PWD
 alias cd=osc7
 

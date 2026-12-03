@@ -38,6 +38,7 @@ pkgin -y install \
 	mblaze \
 	mergiraf \
 	mumble \
+	muon \
 	qemu \
 	ripgrep \
 	tailscale \
