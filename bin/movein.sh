@@ -28,6 +28,9 @@ if [ "$OS" = Darwin ]; then
 	$pigeon pkgin -y install \
 		mandoc \
 		tmux
+else
+	pkgin -y install \
+		jq
 fi
 
 $pigeon pkgin -y install \
@@ -37,7 +40,6 @@ $pigeon pkgin -y install \
 	gopls \
 	hare \
 	jj \
-	jq \
 	mblaze \
 	mergiraf \
 	mpv \

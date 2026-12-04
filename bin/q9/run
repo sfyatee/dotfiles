@@ -54,7 +54,7 @@ virtio=virtio-blk-pci
 accel=
 
 if [ "$arch" = arm64 ]; then
-	# -bios "$uboot"
+	# set -- "$@" -bios "$uboot"
 	virtio=virtio-blk-pci-non-transitional
 	accel=hvf
 elif [ "$os" = NetBSD ]; then
