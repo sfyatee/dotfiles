@@ -33,9 +33,7 @@ expect "17019 started"
 after 2000
 
 set env(PASS) password
-set drawterm [list $env(DT) \
-	-u glenda -h 127.0.0.1 -a 127.0.0.1 \
-	-x 1 -c rc -c {console=() service=terminal rc -l}]
+set drawterm [list $env(DT) -u glenda -h 127.0.0.1 -a 127.0.0.1 -x 1 -c rc -c {console=() service=terminal rc -l}]
 if {[catch {exec {*}$drawterm <@stdin >@stdout 2>@stderr} err]} {
 	puts stderr $err
 }
