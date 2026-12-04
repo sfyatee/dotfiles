@@ -33,6 +33,7 @@ else
 		jq
 fi
 
+# XXX; drawterm: add Wayland option and default to Metal backend on MacOS
 $pigeon pkgin -y install \
 	doas \
 	foot \
