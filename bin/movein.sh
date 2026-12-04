@@ -35,6 +35,7 @@ fi
 
 # XXX; drawterm: add Wayland option and default to Metal on MacOS
 $pigeon pkgin -y install \
+	catgirl \
 	doas \
 	foot \
 	gh \
@@ -52,6 +53,7 @@ $pigeon pkgin -y install \
 	ripgrep \
 	sbcl \
 	seatd \
+	sequoia-sq \
 	tailscale \
 	uw-ttyp0 \
 	vis-editor \
