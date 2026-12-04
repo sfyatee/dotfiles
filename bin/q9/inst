@@ -14,7 +14,7 @@ fi
 
 disk="$v/9front.$arch.qcow2"
 if [ -e "$disk" ]; then
-	printf 'Already exists: %s\n' "$disk" >&2
+	echo "q9/inst: $disk already exists" >&2
 	exit 0
 fi
 
@@ -82,7 +82,7 @@ set -- "$@" \
 	-drive "if=none,id=disk1,file=$image,format=qcow2" -device "$virtio,drive=disk1" \
 	-drive "if=none,id=disk2,file=$disk.tmp.$$,format=qcow2" -device "$virtio,drive=disk2"
 
+# ⑨  9front System
 ARCH="$arch" QEMU="$qemu" expect "$(dirname "$0")/inst.exp" "$@"
 
-mv "$disk.tmp.$$" "$disk"
-printf 'Created %s\n' "$disk"
+mv "$disk.tmp.$$" "$disk"; echo "q9/run: $disk created"
