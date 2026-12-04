@@ -37,6 +37,7 @@ $pigeon pkgin -y install \
 	doas \
 	foot \
 	gh \
+	go \
 	gopls \
 	hare \
 	jj \
@@ -55,3 +56,6 @@ $pigeon pkgin -y install \
 	vis-editor \
 	xe \
 	yt-dlp
+
+# go install github.com/kr/text/mc@master
+# go install robpike.io/ivy@master
