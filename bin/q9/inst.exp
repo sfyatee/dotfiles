@@ -1,5 +1,6 @@
 #!/usr/bin/env expect -f
 set timeout -1
+
 spawn $env(QEMU) {*}$argv
 
 expect "bootfile="
