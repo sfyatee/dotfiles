@@ -2,46 +2,75 @@
  
 set -eu
 
+os="$(uname -s)"
+arch=amd64
+qemu=qemu-system-x86_64
+dt=${DT:-drawterm}
+v="$HOME/v"
+
+if [ "$os" = Darwin ]; then
+	# arch=arm64
+	# qemu=qemu-system-aarch64
+	dt=${DT:-/Applications/drawterm.app/drawterm}
+fi
+
+disk="$v/9front.$arch.qcow2"
+if [ ! -e "$disk" ]; then
+	echo "q9/run: $disk does not exist" >&2
+	exit 0
+fi
+
+if [ "$arch" = arm64 ]; then
+	uboot="$HOME/bin/darwin/arm64/u-boot.bin"
+	if [ ! -e "$uboot" ]; then
+		echo "q9/run: $uboot not installed" >&2
+		exit 0
+	fi
+fi
+
+qemu=${QEMU:-$qemu}
 mem=4G
 smp=4
-nogui=0
-disk="$HOME/v/9front.amd64.qcow2"
-qemu=${QEMU:-qemu-system-x86_64}
 
-case $(uname -s) in
-Darwin) drawterm=${DRAWTERM:-/Applications/drawterm.app/drawterm} ;;
-*)      drawterm=${DRAWTERM:-drawterm} ;;
-esac
-
+# The collision happens from plan9port and adjacent tools
 unset NAMESPACE
 
 usage() {
-	echo 'usage: q9/run [-G] [-M memory] [-s cpus] [-d disk]' >&2
+	echo 'usage: q9/run [-M memory] [-s cpus]' >&2
+	exit 2
 }
 
-while getopts ':M:s:d:G' name; do
-	case $name in
+while getopts ':M:s:' opt; do
+	case $opt in
 	M) mem=$OPTARG ;;
 	s) smp=$OPTARG ;;
-	d) disk=$OPTARG ;;
-	G) nogui=1 ;;
-	:) printf 'run: -%s requires an argument\n' "$OPTARG" >&2; exit 2 ;;
-	\?) usage; exit 2 ;;
+	*) usage ;;
 	esac
 done
-shift $((OPTIND - 1))
-[ "$#" -eq 0 ] || { usage; exit 2; }
+shift "$((OPTIND - 1))"
+[ "$#" -eq 0 ] || usage
 
-if [ ! -f "$disk" ]; then
-	printf 'could not find %s\n' "$disk" >&2
-	exit 1
+set -- -m $mem -smp $smp -nographic
+virtio=virtio-blk-pci
+accel=
+
+if [ "$arch" = arm64 ]; then
+	# -bios "$uboot"
+	virtio=virtio-blk-pci-non-transitional
+	accel=hvf
+elif [ "$os" = NetBSD ]; then
+	accel=nvmm
+elif [ -w /dev/kvm ]; then
+	accel=kvm
 fi
 
-kvm=0
-if [ -w /dev/kvm ]; then
-	kvm=1
-fi
+# if [ -n "$accel" ]; then
+# 	set -- "$@" -accel "$accel"
+# fi
 
-QEMU="$qemu" DRAWTERM="$drawterm" DISK="$disk" MEM="$mem" SMP="$smp" \
-KVM="$kvm" NOGUI="$nogui" \
-	expect "$(dirname "$0")/run.exp"
+set -- "$@" \
+	-drive "file=$disk,if=virtio,format=qcow2" \
+	-nic "user,hostfwd=tcp::17019-:17019"
+
+# ⑨  9front System
+QEMU="$qemu" DT="$dt" expect "$(dirname "$0")/run.exp" "$@"
