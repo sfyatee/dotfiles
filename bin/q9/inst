@@ -17,9 +17,7 @@ if [ -e "$disk" ]; then
 	echo "q9/inst: $disk already exists" >&2
 	exit 0
 fi
-
 mkdir -p "$v"
-
 if [ "$arch" = arm64 ]; then
 	uboot="$HOME/bin/darwin/arm64/u-boot.bin"
 

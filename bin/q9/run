@@ -19,7 +19,6 @@ if [ ! -e "$disk" ]; then
 	echo "q9/run: $disk does not exist" >&2
 	exit 0
 fi
-
 if [ "$arch" = arm64 ]; then
 	uboot="$HOME/bin/darwin/arm64/u-boot.bin"
 	if [ ! -e "$uboot" ]; then
