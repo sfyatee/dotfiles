@@ -35,13 +35,13 @@ smp=4
 unset NAMESPACE
 
 usage() {
-	echo 'usage: q9/run [-M memory] [-s cpus]' >&2
+	echo 'usage: q9/run [-m memory] [-s cpus]' >&2
 	exit 2
 }
 
-while getopts ':M:s:' opt; do
+while getopts ':m:s:' opt; do
 	case $opt in
-	M) mem=$OPTARG ;;
+	m) mem=$OPTARG ;;
 	s) smp=$OPTARG ;;
 	*) usage ;;
 	esac
