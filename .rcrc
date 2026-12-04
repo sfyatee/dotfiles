@@ -109,17 +109,21 @@ fn snarf{git --git-dir $home^'/lib/dotfiles' --work-tree $home $*}
 
 fn lc{builtin ls -1AF $* | mc}
 
-vis=`{which vis-editor>[2]/dev/null}
-if(~ $#vis 1 && test -x $kak){
-	fn vi{$vis $*}
-	fn view{$vis $*}
-	EDITOR=$vis
+vicmd=`{which vis-editor>[2]/dev/null}
+if(~ $#vicmd 1){
+	fn vi{vis-editor $*}
+	fn view{vis-editor $*}
+	EDITOR=vis-editor
 }
 if not{
 	fn vi{/usr/bin/vi $*}
 	fn view{/usr/bin/view $*}
 	EDITOR=/usr/bin/vi
 }
+
+makecmd=`{which bmake>[2]/dev/null}
+if(~ $#makecmd 1)
+	fn make{bmake $*}
 
 cdpath=(.)
 

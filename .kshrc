@@ -64,6 +64,10 @@ else
 	EDITOR=/usr/bin/vi
 fi
 
+if command -v bmake >/dev/null 2>&1; then
+	alias make="bmake"
+fi
+
 if [[ "$TERM" == "dumb" ]]; then
 	PS1=': $(s=$?; ((s == 0)) || print -rn "{$s} ")$H; '
 fi
