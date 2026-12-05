@@ -12,6 +12,4 @@ awk '
 /^Size of this package in bytes:/ {
 	printf "%s:%.2f MB\n", pkg, $NF / 1000000
 }
-' |
-sort -t: -k2,2n |
-column -s: -t
+' | sort -t: -k2,2n | column -s: -t
