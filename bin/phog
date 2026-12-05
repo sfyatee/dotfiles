@@ -1,0 +1,17 @@
+#!/bin/sh
+# phog - list installed pkgsrc packages ordered by size
+
+export LC_ALL=C
+
+pkg_info -as |
+awk '
+/^Information for / {
+	pkg = $3
+	sub(/:$/, "", pkg)
+}
+/^Size of this package in bytes:/ {
+	printf "%s:%.2f MB\n", pkg, $NF / 1000000
+}
+' |
+sort -t: -k2,2n |
+column -s: -t
