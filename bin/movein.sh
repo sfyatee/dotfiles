@@ -60,5 +60,9 @@ $pigeon pkgin -y install \
 	xe \
 	yt-dlp
 
+if [ "$OS" = Darwin ]; then
+	$pigeon makewhatis /opt/pkg/share/man
+fi
+
 # go install github.com/kr/text/mc@master
 # go install robpike.io/ivy@master
