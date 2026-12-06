@@ -2,7 +2,7 @@
 os=`{uname -s | tr '[:upper:]' '[:lower:]'}
 arch=`{uname -m | sed 's/x86_64/amd64/'}
 path=(/usr/local/^(bin sbin) /bin /sbin /usr/^(bin sbin) /usr/X11R7/bin)
-BIN=($home/bin $home/bin/$os $home/bin/$os/$arch)
+BIN=$home/bin^('' /$os /$os/$arch)
 
 # Unix 20XX
 XDG_CACHE_HOME=$home/.cache
