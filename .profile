@@ -36,6 +36,9 @@ LC_CTYPE=$LANG
 LC_COLLATE=C
 LC_TIME=C
 
+# worktree
+DONOTREADTHIS=$HOME/.config/dotfiles
+
 DO_NOT_TRACK=true
 GOTELEMETRY=off
 GOTOOLCHAIN=local
