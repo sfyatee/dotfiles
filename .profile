@@ -13,7 +13,7 @@ XDG_CACHE_HOME="$HOME/.cache"
 XDG_CONFIG_HOME="$HOME/.config"
 XDG_DATA_HOME="$HOME/.local/share"
 
-append=/usr/games:/usr/games/bin
+append=/usr/pkg/bin:/usr/pkg/sbin:/usr/games
 prepend=$BIN:$HOME/.local/bin:$HOME/go/bin
 PATH=$prepend:$PATH:$append:.
 
