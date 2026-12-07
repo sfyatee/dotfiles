@@ -59,8 +59,12 @@ PWD=`{pwd}
 lwd=$PWD
 prompt=(': '^$sys^'; ')
 
-if(~ $os darwin)
+if(~ $os darwin){
+	# /usr/libexec/path_helper is supposed to help but whatever
+	MANPATH=(/opt/pkg/share/man $MANPATH)
+	# pkgin(1)
 	path=($path /opt/pkg/^(bin sbin))
+}
 
 # Report current working directory at each prompt.
 fn osc7{

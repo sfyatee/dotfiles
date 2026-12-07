@@ -67,6 +67,9 @@ CDPATH=.
 
 case "$OS" in
 darwin)
+	# /usr/libexec/path_helper is supposed to help but whatever
+	MANPATH=/opt/pkg/share/man:$MANPATH
+	# pkgin(1)
 	PATH=$PATH:/opt/pkg/bin:/opt/pkg/sbin
 	;;
 linux)
