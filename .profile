@@ -17,6 +17,8 @@ append=/usr/pkg/bin:/usr/pkg/sbin:/usr/games
 prepend=$BIN:$HOME/.local/bin:$HOME/go/bin
 PATH=$prepend:$PATH:$append:.
 
+GIT_AUTHOR_NAME="demian garcia"
+
 LESS=FRXi
 
 CVS_RSH=/usr/bin/ssh
@@ -36,7 +38,7 @@ LC_CTYPE=$LANG
 LC_COLLATE=C
 LC_TIME=C
 
-# worktree
+# git-worktree(1)
 DONOTREADTHIS=$HOME/.config/dotfiles
 
 DO_NOT_TRACK=true
