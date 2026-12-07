@@ -36,6 +36,7 @@ fi
 # XXX; drawterm: add Wayland option and default to Metal on MacOS
 $pigeon pkgin -y install \
 	catgirl \
+	chawan \
 	doas \
 	foot \
 	gh \
