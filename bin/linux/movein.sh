@@ -2,7 +2,7 @@
 
 # archlinux.org
 
-# archinstall --config-url demians.org/movein.json
+# archinstall --config-url demians.org/swamp.json
 
 cd "$TF2"
 
@@ -10,7 +10,7 @@ cd "$TF2"
 if [ ! -d "budhud" ]; then
 	jj git clone https://github.com/rbjaxter/budhud.git
 else
-	git -C pull budhud
+	jj -R git fetch budhud
 fi
 
 budopts='budhud/#customization'
