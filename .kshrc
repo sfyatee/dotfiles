@@ -47,15 +47,6 @@ q9() { "$HOME/bin/q9/$@"; }
 osc7 $PWD
 alias cd=osc7
 
-case "$OS" in
-linux)
-	alias ls='ls -AFv'
-	alias pstree="ps -e f -ww -o pid,args"
-	;;
-netbsd)
-	alias pstree='ps -Adww -o pid,ppid,command'
-esac
-
 if command -v vis-editor >/dev/null 2>&1; then
 	alias vi="vis-editor"
 	alias view="vis-editor"
@@ -67,6 +58,15 @@ fi
 if command -v bmake >/dev/null 2>&1; then
 	alias make="bmake"
 fi
+
+case "$OS" in
+linux)
+	alias ls='ls -AFv'
+	alias pstree="ps -e f -ww -o pid,args"
+	;;
+netbsd)
+	alias pstree='ps -Adww -o pid,ppid,command'
+esac
 
 if [[ "$TERM" == "dumb" ]]; then
 	PS1=': $(s=$?; ((s == 0)) || print -rn "{$s} ")$H; '
